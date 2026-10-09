@@ -90,6 +90,9 @@ parallel -a domain_list.txt -j 10 ./nwalk
 
 # Walk all TLDs
 curl -s 'https://data.iana.org/TLD/tlds-alpha-by-domain.txt' | tail -n +2 | tr '[:upper:]' '[:lower:]' | ./nwalk
+
+# One-liner for the LULZ
+NAME=ripe.net ; while : ; do NEXT=$(dig +noall +answer $NAME NSEC | awk '$4=="NSEC"{print $5;exit}') ; [ -z "$NEXT" ] && break ; echo $NEXT ; NAME=$NEXT ; done
 ```
 
 ## References
